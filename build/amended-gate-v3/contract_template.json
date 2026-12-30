@@ -1,0 +1,82 @@
+{
+  "appimage": {
+    "asset": "VC3D-659e2fa-2026-11-25-linux-x86_64.AppImage",
+    "bytes": 137734648,
+    "pin_verified": "Downloaded from the pinned release URL and hashed locally on 2026-12-29 during the linked-tool build; setup.py re-verifies size and SHA-256 on every fresh checkout.",
+    "release": "vc3d-archive-latest-458822554",
+    "sha256": "dec11bcd6b62f65fdd0f15105c6fa0fceec26fae05936b50ae20faeccff9a0b1",
+    "url": "https://github.com/ScrollPrize/villa/releases/download/vc3d-archive-latest-458822554/VC3D-659e2fa-2026-11-25-linux-x86_64.AppImage"
+  },
+  "data_bindings": {
+    "allowlist_sha256": "c2c21fffd1678d03a1947bb7abebb8443d6cdf722c8a735405bfba8915ee02ad",
+    "crop_file_sha256": {
+      "generations.tif": "c7f96c3b2816ed71aa5713ed03bb7cac008599966d787764069bcd6d4c33396a",
+      "meta.json": "82c209463324be719ce422589d013e7765f9ad1475f66ee859f3e780e7863785",
+      "x.tif": "a3d17e1a6a954fbfe958d146670a55ee10d736654c8b7d726b124f89be05e0ce",
+      "y.tif": "4e08998f57418fef867a98b5d471d668ad3881eed7e84413aee843c0392feba3",
+      "z.tif": "d003272e111a8907bbfcbceb1c6225cea206f945a2b093b41bd0180feb946f22"
+    },
+    "network_guard_so_sha256": "14b6d4950aa3b477c76f5d84be5d3b50c6b8f1516d207d829896008f47c6d824",
+    "renderer_binary_sha256": "90c716ac26d83a994a5dd8714375fe687a9958a1b654015158c6a86d48033922",
+    "renderer_launcher_sha256": "2a57e517c0c106815915dc0cff59c4c0ebba6fafda31eb876f2aa2ebcf5ca646",
+    "roster_file_sha256": "349bbd5c7a62049cdf5bb41bff173ff1b4590a165432cde80234603579c8a066",
+    "runtime_appdir_tree_sha256": "71eafe0cc386b6f724ab22e6990abdf0aa4b9696e6d184494e53bcdef951dcdc",
+    "source_key_roster_sha256": "5aeea7f5aaf7d1b9998e5e6de07d539292cc0347254786757879aec7f0cd09b4",
+    "surface_tree_sha256": "d7ba80b27ef441434784955d35b7fe25c0a6e6d6b25ebc5239da4082967fa259",
+    "v8_resource_quiescence_sha256": "d5477710a216283000bbf36c2f5570d7fbdb48968bb5ee7be3647bb405042b3d",
+    "violation_receipt_sha256": "d183ba4ed02d69011b57a2cbf10c034ff8f0218ceb8e869f98f8adb8f1c6ae3f"
+  },
+  "entrypoint": {
+    "apprun": "AppRun",
+    "apprun_sha256": "2a57e517c0c106815915dc0cff59c4c0ebba6fafda31eb876f2aa2ebcf5ca646",
+    "bundled_loader": "usr/lib/ld-linux-x86-64.so.2",
+    "external_commands_on_renderer_branch": [
+      "/usr/bin/dirname",
+      "/usr/bin/readlink",
+      "/usr/bin/basename"
+    ],
+    "readonly_mount_wrapper": "/usr/bin/bwrap",
+    "renderer_binary": "usr/bin/vc_render_tifxyz",
+    "shell": "/bin/bash"
+  },
+  "finalization": {
+    "exact_run_root_top_level_entries": [
+      "network_audit.json",
+      "network_guard.log",
+      "output",
+      "prefetch_receipt.json",
+      "process_audit.json",
+      "render_receipt.json",
+      "renderer.log",
+      "resource_audit.json",
+      "runtime_postflight.json",
+      "runtime_preflight.json",
+      "sandbox_tmp",
+      "source_volume.zarr"
+    ]
+  },
+  "note": "Machine-independent bindings for the PHerc 1203 v5 render contract (villa PR #2993). Every value here is data or a pinned artifact identity that holds on any host. Host-measured bindings (runtime dependency manifest, runtime bundle manifest, bound post-render validator, bwrap binary, post-render python) are NOT here: finalize_bindings.py measures them on the local host at setup and issues EXECUTOR_RECEIPT_CONTRACT_V2_AMENDED_V3.json from this template. The shipped PR-head contract bound one authoring host's values and could not be satisfied from a fresh checkout (villa-review[bot], 2026-12-20). Generated programmatically from the PR-head contract; do not hand-edit hash values.",
+  "paths": {
+    "allowlist": "build/amended-gate-v3/RENDERER_EXACT_CHUNK_ALLOWLIST_V5_REISSUED.json",
+    "bwrap": "/usr/bin/bwrap",
+    "network_guard_so": "build/amended-gate-v3/deny_inet_network.so",
+    "postrender_python": "/usr/bin/python3",
+    "postrender_validator": "build/amended-gate-v3/validate_postrender_bound.py",
+    "renderer_binary": "build/assets/vc3d-appdir/usr/bin/vc_render_tifxyz",
+    "renderer_launcher": "build/assets/vc3d-appdir/AppRun",
+    "roster": "build/work/asset-recovery/RECOVERED_ROSTER_485.json",
+    "runtime_appdir": "build/assets/vc3d-appdir",
+    "runtime_bundle_manifest": "build/amended-gate-v3/runtime-bundle/BUNDLE_MANIFEST_V3.json",
+    "runtime_dependency_manifest": "build/amended-gate-v3/runtime-bundle/RUNTIME_DEPENDENCY_MANIFEST_V3.json",
+    "runtime_validator": "build/amended-gate-v3/runtime-bundle/validate_runtime_dependencies.py",
+    "surface": "build/assets/canonical_crop_v5.tifxyz",
+    "v8_resource_quiescence": "build/amended-gate-v3/V8_RESOURCE_QUIESCENCE_TILE89.json",
+    "violation_receipt": "build/amended-gate-v3/UNAUTHORIZED_RENDER_AND_READER_VIOLATION_RECEIPT_2026-11-27.json"
+  },
+  "schema": "savage-render-executor-contract-template/v1",
+  "source_contract": {
+    "chunk_body_bytes": 1017118720,
+    "chunk_count": 485,
+    "metadata_count": 4
+  }
+}

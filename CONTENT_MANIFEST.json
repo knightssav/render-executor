@@ -1,0 +1,210 @@
+{
+  "entries": [
+    {
+      "bytes": 666,
+      "path": ".gitignore",
+      "sha256": "d2910d48fbc1b146f57e5820b2d97c006dabe8d0c4be4437abc48a1c3b24032b"
+    },
+    {
+      "bytes": 5799,
+      "path": "AMENDMENT-2026-12-29.md",
+      "sha256": "40c9a5bca08badcd88c3d222b7f494ffdfd0d0300a23e2844df7c04b94794e5a"
+    },
+    {
+      "bytes": 5928,
+      "path": "README.md",
+      "sha256": "163fcf56296919dbfa87db4dfc4a3908b24e508ae612da660f1a822b1c110d02"
+    },
+    {
+      "bytes": 677,
+      "path": "build/amended-gate-v3/REISSUED_ALLOWLIST_DERIVATION.json",
+      "sha256": "167de4c1a9d6509cc61dcce0e1fb1dc4bbe7b0bfdf53b602a060c954d41c99c4"
+    },
+    {
+      "bytes": 92833,
+      "path": "build/amended-gate-v3/RENDERER_EXACT_CHUNK_ALLOWLIST_V5_REISSUED.json",
+      "sha256": "c2c21fffd1678d03a1947bb7abebb8443d6cdf722c8a735405bfba8915ee02ad"
+    },
+    {
+      "bytes": 17777,
+      "path": "build/amended-gate-v3/UNAUTHORIZED_RENDER_AND_READER_VIOLATION_RECEIPT_2026-11-27.json",
+      "sha256": "d183ba4ed02d69011b57a2cbf10c034ff8f0218ceb8e869f98f8adb8f1c6ae3f"
+    },
+    {
+      "bytes": 3809,
+      "path": "build/amended-gate-v3/V8_RESOURCE_QUIESCENCE_TILE89.json",
+      "sha256": "d5477710a216283000bbf36c2f5570d7fbdb48968bb5ee7be3647bb405042b3d"
+    },
+    {
+      "bytes": 4910,
+      "path": "build/amended-gate-v3/contract_template.json",
+      "sha256": "3014a45a2b71e01184d0e44e8dada96d358f2ad6ecb5e08684f0b6cd2d4fa6ea"
+    },
+    {
+      "bytes": 4043,
+      "path": "build/amended-gate-v3/deny_inet_network.c",
+      "sha256": "f5d93a3e65f3726f67715b2885d134b2fe49fd2918c94f2cab93ed0b6ff659c3"
+    },
+    {
+      "bytes": 16112,
+      "path": "build/amended-gate-v3/deny_inet_network.so",
+      "sha256": "14b6d4950aa3b477c76f5d84be5d3b50c6b8f1516d207d829896008f47c6d824"
+    },
+    {
+      "bytes": 48294,
+      "path": "build/amended-gate-v3/executor_v2_amended.py",
+      "sha256": "a0f68790ccb6f204bc05700210fff35fef7f045a064495406379e9f3de5f851f"
+    },
+    {
+      "bytes": 21830,
+      "path": "build/amended-gate-v3/finalize_bindings.py",
+      "sha256": "a25b79638b97827c90c7d455465440369acc80b20e8d7f7ec0d0ea32f98e4bd7"
+    },
+    {
+      "bytes": 183779,
+      "path": "build/amended-gate-v3/runtime-bundle/APPDIR_REFERENCE_ROSTER.json",
+      "sha256": "a1cae06fbafb40e42114c4baa453359f1456009704ed26023cbc79020606634e"
+    },
+    {
+      "bytes": 5569,
+      "path": "build/amended-gate-v3/runtime-bundle/build_content_addressed_manifest.py",
+      "sha256": "f67ae27c2df8c34f8b16890ed4311ae6a4c6b45ae62c1e8ca72c3efba869d12f"
+    },
+    {
+      "bytes": 12318,
+      "path": "build/amended-gate-v3/runtime-bundle/validate_runtime_dependencies.py",
+      "sha256": "6f88673105040e39c91b0daeae1fa37b4161d84cb6db4473bc14c0d135b7db30"
+    },
+    {
+      "bytes": 6468,
+      "path": "build/amended-gate-v3/test_receipt_gate.py",
+      "sha256": "33b1faedcd6d88f8e1ca966decd7a59485db48a0a877dfa96c8d408d25d39a47"
+    },
+    {
+      "bytes": 3576,
+      "path": "build/amended-gate-v3/test_refuse_before_launch.py",
+      "sha256": "9288460889aa11b97c04a2fe9f294e2b00b440011eb30d6c46900c74997c7484"
+    },
+    {
+      "bytes": 7364,
+      "path": "build/amended-gate-v3/test_roundtrip_contract_v3.py",
+      "sha256": "42a52a188c8d44ec56dea43c6b7bf26c98c74a3fa52604edacfb3ae5ab4f1c57"
+    },
+    {
+      "bytes": 80071,
+      "path": "build/amended-gate-v3/validate_postrender_opaque_v2amended_v3.py",
+      "sha256": "bc72234591cda5579b52b88367fa11955a2175e3e08c7fa0b3f3a0c2f8f94ab5"
+    },
+    {
+      "bytes": 22494,
+      "path": "build/assets/canonical_crop_v5.tifxyz/generations.tif",
+      "sha256": "c7f96c3b2816ed71aa5713ed03bb7cac008599966d787764069bcd6d4c33396a"
+    },
+    {
+      "bytes": 2673,
+      "path": "build/assets/canonical_crop_v5.tifxyz/meta.json",
+      "sha256": "82c209463324be719ce422589d013e7765f9ad1475f66ee859f3e780e7863785"
+    },
+    {
+      "bytes": 44878,
+      "path": "build/assets/canonical_crop_v5.tifxyz/x.tif",
+      "sha256": "a3d17e1a6a954fbfe958d146670a55ee10d736654c8b7d726b124f89be05e0ce"
+    },
+    {
+      "bytes": 44878,
+      "path": "build/assets/canonical_crop_v5.tifxyz/y.tif",
+      "sha256": "4e08998f57418fef867a98b5d471d668ad3881eed7e84413aee843c0392feba3"
+    },
+    {
+      "bytes": 44878,
+      "path": "build/assets/canonical_crop_v5.tifxyz/z.tif",
+      "sha256": "d003272e111a8907bbfcbceb1c6225cea206f945a2b093b41bd0180feb946f22"
+    },
+    {
+      "bytes": 114261,
+      "path": "build/work/asset-recovery/RECOVERED_ROSTER_485.json",
+      "sha256": "349bbd5c7a62049cdf5bb41bff173ff1b4590a165432cde80234603579c8a066"
+    },
+    {
+      "bytes": 7318,
+      "path": "evidence/SEALED-INK-SUITE-RECEIPT.json",
+      "sha256": "652ce855d55fb5ceca0ad5f29d214330731b9ec9afec9831c75ca17722bd22e1"
+    },
+    {
+      "bytes": 15846,
+      "path": "fixtures/render_fixture_proof.py",
+      "sha256": "b77ff8baef9a56c7a502a4583e4aadb690f0eceea42a92b4bb3903bc96008431"
+    },
+    {
+      "bytes": 19701,
+      "path": "onepass/run_onepass.py",
+      "sha256": "a299b678ac394f21de38428fac07091de52a7d2b18549663d30d35826b20841f"
+    },
+    {
+      "bytes": 14066,
+      "path": "pixel_instruments.py",
+      "sha256": "453cb2f34d8c2b46001d9d10e41fbe3b525c95054386a47729c68f1db9811816"
+    },
+    {
+      "bytes": 6114,
+      "path": "protocols/ONE-PASS-FREEZE-2026-12-29.md",
+      "sha256": "199dd697eaf7770dca2afb3b8e0437e77365f9b495dc3b575ea3d8de90dff14a"
+    },
+    {
+      "bytes": 6489,
+      "path": "protocols/SEALED-INK-FREEZE-2026-12-29.md",
+      "sha256": "67b61b261c67835790fef5bcd9191581fb2dd28e14773b1c84c724ab9da65b81"
+    },
+    {
+      "bytes": 14049,
+      "path": "sealed_ink/sealed_ink.py",
+      "sha256": "a08544892ac6e749168938350835273f3b86ba18564fd465a7c9cadee101abd9"
+    },
+    {
+      "bytes": 9595,
+      "path": "setup.py",
+      "sha256": "c4c3584a81ccf8406c4c17c8fdc53d72fde02a95578512269bc88f04cdc5d679"
+    },
+    {
+      "bytes": 3687,
+      "path": "tests/test_content_manifest.py",
+      "sha256": "b731328ce2860e0e28f67f02c877e62d6a90f9516d6bf9faaf7af2bb984fa194"
+    },
+    {
+      "bytes": 6013,
+      "path": "tests/test_phase_a_diagnostics.py",
+      "sha256": "6a2420c3a87821af55a4dc5006a8ba29c954919f09b55e0a195840832c9cb1f6"
+    },
+    {
+      "bytes": 5906,
+      "path": "tests/test_pixel_instruments_fixtures.py",
+      "sha256": "a825f1810e21e6612b8557d869af511e0d4e89b919b2cc244426f04651639202"
+    },
+    {
+      "bytes": 4608,
+      "path": "tests/test_receipt_gate_e2e.py",
+      "sha256": "d1dab52b03dc0d3adfe69b026be3c0b4e290bb763a3996a1add1c8e7365654aa"
+    }
+  ],
+  "excluded_generated": [
+    "CONTENT_MANIFEST.json",
+    "build/amended-gate-v3/BINDINGS-RECEIPT.json",
+    "build/amended-gate-v3/EXECUTOR_RECEIPT_CONTRACT_V2_AMENDED_V3.json",
+    "build/amended-gate-v3/runtime-bundle/BUNDLE_MANIFEST_V3.json",
+    "build/amended-gate-v3/runtime-bundle/RUNTIME_DEPENDENCY_MANIFEST_V3.json",
+    "build/amended-gate-v3/validate_postrender_bound.py",
+    "build/setup-receipt.json",
+    "fixtures/FIXTURE-PROOF-RECEIPT.json",
+    "fixtures/FIXTURE-PROOF-REPORT.md",
+    "tests/PIXEL-INSTRUMENT-FIXTURE-RECEIPT.json"
+  ],
+  "excluded_prefixes": [
+    "build/assets/vc3d-appdir/",
+    "build/downloads/",
+    "fixtures/fixture_work/",
+    "runs/"
+  ],
+  "root_identity_sha256": "5393ff7662019cd524e2e7151d353f1a3af724c314e0b1028c7247f002aa22b4",
+  "schema": "savage-render-executor-content-manifest/v1",
+  "scope": "Every shipped file in the tool tree. Excluded by declared scope: setup-generated local bindings (bound by BINDINGS-RECEIPT.json and the executor contract), the staged AppDir (pinned by APPDIR_REFERENCE_ROSTER.json and the runtime manifest), downloads, run state, and Python caches."
+}

@@ -1,0 +1,19 @@
+# setup-generated local bindings (bound by BINDINGS-RECEIPT.json)
+build/amended-gate-v3/runtime-bundle/RUNTIME_DEPENDENCY_MANIFEST_V3.json
+build/amended-gate-v3/runtime-bundle/BUNDLE_MANIFEST_V3.json
+build/amended-gate-v3/EXECUTOR_RECEIPT_CONTRACT_V2_AMENDED_V3.json
+build/amended-gate-v3/BINDINGS-RECEIPT.json
+build/amended-gate-v3/validate_postrender_bound.py
+build/setup-receipt.json
+# staged assets and downloads
+build/assets/vc3d-appdir/
+build/downloads/
+# run state
+runs/
+# generated test/proof artifacts
+tests/PIXEL-INSTRUMENT-FIXTURE-RECEIPT.json
+fixtures/FIXTURE-PROOF-RECEIPT.json
+fixtures/FIXTURE-PROOF-REPORT.md
+fixtures/fixture_work/
+__pycache__/
+*.pyc

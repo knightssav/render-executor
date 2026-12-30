@@ -1,0 +1,257 @@
+{
+  "schema": "sealed-ink-suite-receipt/v1",
+  "freeze": "/home/hatch/workspace/vesuvius-builds/executioner/render-executor/protocols/SEALED-INK-FREEZE-2026-12-29.md",
+  "pin_count": 13,
+  "runs": [
+    {
+      "state": "clean",
+      "caught": false,
+      "stage": "scored",
+      "artifacts": {
+        "budget.csv": "1142c5b0ab9903ed38fb653cf806760b154edfe7a1556dad279b8db9d46b2e77",
+        "ink-summary.json": "3a80aedc321a0d1a40a6c4a0138b59b03dfb0ed8ec3aaaffd8527cc15ae6f162",
+        "paired.csv": "137ac5424c1c31830ba6f02badf1a1064c8fd8389bb7cf444553cdc4805b68b4",
+        "regions.csv": "e34be0be5ee01a5ac7956dbcd7401dcbaa70e6957574e14af64469aea759a2b8",
+        "scores.csv": "fc5e9a9cc7034e0fc0d9ed82496d6393ee3a80ad751dcd2e16b10a70322cdee5",
+        "sign.csv": "614caadf5a2192974c4e7c008df71f840d93e26593fb2320d41960194a789c6b"
+      },
+      "wall_s": 0.52,
+      "arm": "A"
+    },
+    {
+      "state": "clean",
+      "caught": false,
+      "stage": "scored",
+      "artifacts": {
+        "budget.csv": "1142c5b0ab9903ed38fb653cf806760b154edfe7a1556dad279b8db9d46b2e77",
+        "ink-summary.json": "3a80aedc321a0d1a40a6c4a0138b59b03dfb0ed8ec3aaaffd8527cc15ae6f162",
+        "paired.csv": "137ac5424c1c31830ba6f02badf1a1064c8fd8389bb7cf444553cdc4805b68b4",
+        "regions.csv": "e34be0be5ee01a5ac7956dbcd7401dcbaa70e6957574e14af64469aea759a2b8",
+        "scores.csv": "fc5e9a9cc7034e0fc0d9ed82496d6393ee3a80ad751dcd2e16b10a70322cdee5",
+        "sign.csv": "614caadf5a2192974c4e7c008df71f840d93e26593fb2320d41960194a789c6b"
+      },
+      "wall_s": 0.2,
+      "arm": "B"
+    },
+    {
+      "state": "byte-flip-calls",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/reading/calls.npz"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/reading/calls.npz"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "byte-flip-surface",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/support/export/w058.tifxyz/x.tif"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/support/export/w058.tifxyz/x.tif"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "byte-flip-scores",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/summary/scores.csv"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/summary/scores.csv"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "swap-windings",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/reading/joint.npz"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/reading/joint.npz",
+          "evidence/reading/ranks.npz"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "swap-surface-axes",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/support/export/w058.tifxyz/x.tif"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/support/export/w058.tifxyz/x.tif",
+          "evidence/support/export/w058.tifxyz/z.tif"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "shifted-surface-recomputed",
+      "arm_a": {
+        "caught": false,
+        "stage": "scored",
+        "artifacts": {
+          "budget.csv": "1142c5b0ab9903ed38fb653cf806760b154edfe7a1556dad279b8db9d46b2e77",
+          "ink-summary.json": "3a80aedc321a0d1a40a6c4a0138b59b03dfb0ed8ec3aaaffd8527cc15ae6f162",
+          "paired.csv": "137ac5424c1c31830ba6f02badf1a1064c8fd8389bb7cf444553cdc4805b68b4",
+          "regions.csv": "e34be0be5ee01a5ac7956dbcd7401dcbaa70e6957574e14af64469aea759a2b8",
+          "scores.csv": "fc5e9a9cc7034e0fc0d9ed82496d6393ee3a80ad751dcd2e16b10a70322cdee5",
+          "sign.csv": "614caadf5a2192974c4e7c008df71f840d93e26593fb2320d41960194a789c6b"
+        }
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/support/export/w058.tifxyz/x.tif",
+          "SHA256SUMS"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "stale-table-other-region",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/reading/calls.npz"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/reading/calls.npz"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "stale-scores-older",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/summary/scores.csv"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/summary/scores.csv"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "truncated-calls",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/reading/calls.npz"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/reading/calls.npz"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    },
+    {
+      "state": "truncated-surface",
+      "arm_a": {
+        "caught": true,
+        "stage": "verify.py",
+        "detail": "ValueError: changed file evidence/support/export/w058.tifxyz/z.tif"
+      },
+      "arm_b": {
+        "caught": true,
+        "stage": "seal",
+        "refused_assets": [
+          "evidence/support/export/w058.tifxyz/z.tif"
+        ]
+      },
+      "recovery": {
+        "caught": false,
+        "byte_identical_to_clean": true
+      }
+    }
+  ],
+  "clean_non_inferiority": true,
+  "false_refusals_arm_b": 0,
+  "clean_scorer_failures": [],
+  "gate": {
+    "injections": 10,
+    "arm_a_caught": 9,
+    "arm_b_caught": 10,
+    "arm_a_rate": 0.9,
+    "arm_b_rate": 1.0,
+    "false_refusals_arm_b": 0,
+    "clean_non_inferiority": true,
+    "recoveries_all_exact": true,
+    "kill_gate": {
+      "arm_b_below_95pct": false,
+      "any_false_refusal": false,
+      "recovery_not_exact": false,
+      "arm_a_already_90pct": true
+    },
+    "demoted": true
+  }
+}
