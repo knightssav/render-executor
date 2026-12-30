@@ -144,14 +144,14 @@ def stage_appdir(appimage: Path) -> dict:
     spec = importlib.util.spec_from_file_location("rtv_setup", BUNDLE / "validate_runtime_dependencies.py")
     rtv = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rtv)
-    snapshot = rtv.snapshot_appdir(ROOT, "build/assets/vc3d-appdir")
-    if snapshot["appdir_tree"]["canonical_rows_sha256"] != roster["appdir_tree"]["canonical_rows_sha256"]:
-        mine = {e["path"]: e for e in snapshot["entries"]}
+    entries = rtv.snapshot_tree(APPDIR)
+    canon = rtv.canonical_sha(entries)
+    if canon != roster["appdir_tree"]["canonical_rows_sha256"] or entries != roster["appdir_entries"]:
+        mine = {e["path"]: e for e in entries}
         theirs = {e["path"]: e for e in roster["appdir_entries"]}
         diffs = [p for p in sorted(set(mine) | set(theirs)) if mine.get(p) != theirs.get(p)][:10]
         die(f"staged AppDir mismatch vs reference roster; first differing entries: {diffs}")
-    return {"entries": len(snapshot["entries"]),
-            "canonical_rows_sha256": snapshot["appdir_tree"]["canonical_rows_sha256"]}
+    return {"entries": len(entries), "canonical_rows_sha256": canon}
 
 
 def verify_data_pins() -> None:

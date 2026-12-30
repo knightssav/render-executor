@@ -47,6 +47,7 @@ EXCLUDED_FILES = {
     "fixtures/FIXTURE-PROOF-REPORT.md",
 }
 EXCLUDED_PREFIXES = (
+    ".git/",
     "build/assets/vc3d-appdir/",
     "build/downloads/",
     "fixtures/fixture_work/",
@@ -76,7 +77,7 @@ def covered(path: Path) -> bool:
 def build_entries() -> list[dict]:
     entries = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = sorted(d for d in dirnames if d != "__pycache__")
+        dirnames[:] = sorted(d for d in dirnames if d not in ("__pycache__", ".git"))
         for name in sorted(filenames):
             p = Path(dirpath) / name
             if p.is_symlink() or not covered(p):
@@ -97,6 +98,7 @@ def build() -> int:
     manifest = {
         "schema": "savage-render-executor-content-manifest/v1",
         "scope": ("Every shipped file in the tool tree. Excluded by declared scope: "
+                  "version-control metadata (.git/), "
                   "setup-generated local bindings (bound by BINDINGS-RECEIPT.json and the "
                   "executor contract), the staged AppDir (pinned by APPDIR_REFERENCE_ROSTER.json "
                   "and the runtime manifest), downloads, run state, and Python caches."),

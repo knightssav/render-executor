@@ -99,10 +99,31 @@ def write_frozen(path: Path, data: bytes) -> None:
 
 
 def load_module(name: str, path: Path):
+    import sys as _sys
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
+    _sys.modules[name] = module  # dataclasses resolve cls.__module__ via sys.modules
     spec.loader.exec_module(module)
     return module
+
+
+def appdir_tree(rtv, entries: list, appdir: Path) -> dict:
+    """The appdir_tree summary exactly as the runtime validator recomputes
+    it (validate_runtime_dependencies.verify_manifest)."""
+    import stat as _stat
+    content_rows = [{k: row[k] for k in ("path", "type", "size", "sha256", "target") if k in row}
+                    for row in entries]
+    return {
+        "entry_count": len(entries),
+        "file_count": sum(r["type"] == "file" for r in entries),
+        "directory_count": sum(r["type"] == "directory" for r in entries),
+        "symlink_count": sum(r["type"] == "symlink" for r in entries),
+        "special_count": sum(r["type"] == "special" for r in entries),
+        "regular_file_bytes": sum(r.get("size", 0) for r in entries if r["type"] == "file"),
+        "root_mode": f"{_stat.S_IMODE(appdir.lstat().st_mode):04o}",
+        "canonical_rows_sha256": rtv.canonical_sha(entries),
+        "content_identity_sha256": rtv.canonical_sha(content_rows),
+    }
 
 
 # ---------------- ELF static tags ----------------
@@ -156,13 +177,28 @@ def elf_dynamic(path: Path) -> dict:
     }
 
 
-def loader_list(appdir: Path) -> tuple[list[dict], str]:
+def loader_list(appdir: Path, entries: list) -> tuple[list[dict], str]:
     """Resolve the renderer's loader closure with the bundled loader's
     --list (the renderer main is not executed), mirroring the method the
     PR-head manifest records. Falls back to a DT_NEEDED walk if --list
-    is unavailable."""
+    is unavailable. Bundled rows carry the NORMALIZED, symlink-resolved
+    AppDir-relative path of the regular file actually mapped: the loader
+    prints un-normalized usr/bin/../lib spellings, and the runtime
+    validator checks bundled rows against the tree's regular-file rows."""
+    import os as _os
     renderer = appdir / "usr/bin/vc_render_tifxyz"
     loader = appdir / "usr/lib/ld-linux-x86-64.so.2"
+    file_paths = {e["path"] for e in entries if e["type"] == "file"}
+    link_targets = {e["path"]: e["target"] for e in entries if e["type"] == "symlink"}
+
+    def resolve_bundled(rel: str):
+        rel = _os.path.normpath(rel)
+        seen = set()
+        while rel in link_targets and rel not in seen:
+            seen.add(rel)
+            rel = _os.path.normpath(_os.path.join(_os.path.dirname(rel), link_targets[rel]))
+        return rel if rel in file_paths else None
+
     rows: dict[tuple[str, str], dict] = {}
     try:
         proc = subprocess.run([str(loader), "--list", str(renderer)],
@@ -184,8 +220,15 @@ def loader_list(appdir: Path) -> tuple[list[dict], str]:
                 continue
             p = Path(resolved)
             if p.is_absolute() and str(p).startswith(str(appdir)):
-                rows[(soname, resolved)] = {"soname": soname, "origin": "bundled",
-                                            "appdir_relative_path": p.relative_to(appdir).as_posix()}
+                rel_raw = p.relative_to(appdir).as_posix()
+                rel = resolve_bundled(rel_raw)
+                if rel is None:
+                    rows[(soname, rel_raw)] = {"soname": soname, "origin": "bundled-unresolved",
+                                               "loader_spelling": rel_raw,
+                                               "note": "loader-resolved AppDir path did not end at a regular file row"}
+                else:
+                    rows[(soname, rel)] = {"soname": soname, "origin": "bundled",
+                                           "appdir_relative_path": rel}
             elif p.is_absolute():
                 rows[(soname, resolved)] = {"soname": soname, "origin": "host", "logical_path": resolved}
         rows[("linux-vdso.so.1", "")] = {"soname": "linux-vdso.so.1", "origin": "kernel_virtual"}
@@ -212,8 +255,14 @@ def loader_list(appdir: Path) -> tuple[list[dict], str]:
                         hit = cand
                         break
                 if hit is not None:
-                    seen[soname] = {"soname": soname, "origin": "bundled",
-                                    "appdir_relative_path": hit.relative_to(appdir).as_posix()}
+                    rel = resolve_bundled(hit.relative_to(appdir).as_posix())
+                    if rel is None:
+                        seen[soname] = {"soname": soname, "origin": "bundled-unresolved",
+                                        "loader_spelling": hit.relative_to(appdir).as_posix(),
+                                        "note": "DT_NEEDED hit did not resolve to a regular file row"}
+                    else:
+                        seen[soname] = {"soname": soname, "origin": "bundled",
+                                        "appdir_relative_path": rel}
                     queue.append(hit.resolve() if hit.is_symlink() else hit)
                 else:
                     seen[soname] = {"soname": soname, "origin": "host-unresolved",
@@ -255,22 +304,23 @@ def main() -> int:
     if sha256_file(guard) != pins["network_guard_so_sha256"]:
         die("tracked network guard deny_inet_network.so does not match the contract template pin")
 
-    # 1) AppDir staging verification against the reference roster.
+    # 1) AppDir staging verification against the reference roster, using
+    # the runtime validator's own snapshot (snapshot_tree + canonical_sha).
     roster = json.loads(ROSTER_PATH.read_text())
-    snapshot = rtv.snapshot_appdir(ROOT, APPDIR_REL)
-    if snapshot["appdir_tree"]["canonical_rows_sha256"] != roster["appdir_tree"]["canonical_rows_sha256"]:
-        mine = {e["path"]: e for e in snapshot["entries"]}
+    entries = rtv.snapshot_tree(APPDIR)
+    tree = appdir_tree(rtv, entries, APPDIR)
+    if entries != roster["appdir_entries"] or tree["canonical_rows_sha256"] != roster["appdir_tree"]["canonical_rows_sha256"]:
+        mine = {e["path"]: e for e in entries}
         theirs = {e["path"]: e for e in roster["appdir_entries"]}
         diffs = [p for p in sorted(set(mine) | set(theirs)) if mine.get(p) != theirs.get(p)][:10]
         die(f"staged AppDir does not match the reference roster; canonical rows "
-            f"{snapshot['appdir_tree']['canonical_rows_sha256']} != {roster['appdir_tree']['canonical_rows_sha256']}; "
+            f"{tree['canonical_rows_sha256']} != {roster['appdir_tree']['canonical_rows_sha256']}; "
             f"first differing entries: {diffs}")
-    entries = snapshot["entries"]
-    if snapshot["appdir_tree"]["canonical_rows_sha256"] != pins["runtime_appdir_tree_sha256"]:
+    if tree["canonical_rows_sha256"] != pins["runtime_appdir_tree_sha256"]:
         die("staged AppDir canonical rows hash does not match the contract template pin")
 
     # 2) Loader closure + externals (local host measurements).
-    loader_rows, method = loader_list(APPDIR)
+    loader_rows, method = loader_list(APPDIR, entries)
     externals_paths = set(HOST_TOOLS)
     for tool in HOST_TOOLS:
         if not Path(tool).exists():
@@ -290,15 +340,12 @@ def main() -> int:
         dynamic_tags = {"needed": [], "interpreter": None, "runpath_or_rpath": [],
                         "error": f"{type(exc).__name__}: {exc}"}
 
-    # 3) Issue the local runtime dependency manifest (same schema).
-    content_identity = hashlib.sha256(canonical_json_bytes({
-        "appdir_entries": entries,
-        "external_runtime_entries": externals,
-        "runtime_path_chain": rtv.runtime_path_chain(ROOT),
-    })).hexdigest()
+    # 3) Issue the local runtime dependency manifest (the validator's
+    # schema: savage-pherc1203-renderer-runtime-dependency-manifest/v1,
+    # status FROZEN_TARGET_BLIND_RUNTIME_CLOSURE, exact boundary dict).
     manifest = {
-        "schema": "savage-pherc1203-runtime-dependency-manifest/v3",
-        "status": "FROZEN_RUNTIME_IDENTITY_MANIFEST_LOCAL_BINDING",
+        "schema": "savage-pherc1203-renderer-runtime-dependency-manifest/v1",
+        "status": "FROZEN_TARGET_BLIND_RUNTIME_CLOSURE",
         "amendment_note": (
             "Issued locally by finalize_bindings.py (knightssav/render-executor, 2026-12-29) "
             "in the schema of the PR #2993 head manifest. AppDir entries are the pinned "
@@ -307,7 +354,7 @@ def main() -> int:
             "authoring-host bundle is not required and is not used."),
         "appdir_root": APPDIR_REL,
         "appdir_entries": entries,
-        "appdir_tree": {**snapshot["appdir_tree"], "content_identity_sha256": content_identity},
+        "appdir_tree": tree,
         "runtime_path_chain": rtv.runtime_path_chain(ROOT),
         "external_runtime_entries": externals,
         "dependency_closure": {
@@ -317,8 +364,11 @@ def main() -> int:
             "resolution_method": method,
         },
         "entrypoint": template["entrypoint"],
-        "target_data_boundary": {"target_data_files_copied_or_created": 0,
-                                 "target_pixels_decoded_or_viewed": False},
+        "target_data_boundary": {"target_chunk_bodies_read": 0,
+                                 "target_pixels_decoded": 0,
+                                 "target_pixels_viewed": 0,
+                                 "renderer_runs": 0,
+                                 "model_forward_passes": 0},
     }
     write_frozen(RUNTIME_MANIFEST_PATH, canonical_json_bytes(manifest))
     manifest_sha = sha256_file(RUNTIME_MANIFEST_PATH)
@@ -366,8 +416,8 @@ def main() -> int:
         if text.count(old) != 1:
             die(f"validator template placeholder {old} found {text.count(old)} times (expected 1); template drift")
         text = text.replace(old, new)
-    if "PENDING_LOCAL" in text:
-        die("validator template still contains PENDING_LOCAL placeholders after substitution")
+    if any(tok in text for tok in subs):
+        die("validator template still contains unsubstituted PENDING_LOCAL binding tokens")
     write_frozen(BOUND_VALIDATOR_PATH, text.encode())
     bound_sha = sha256_file(BOUND_VALIDATOR_PATH)
 
@@ -409,8 +459,8 @@ def main() -> int:
         "appdir_entry_count": pc.runtime_appdir_entry_count == len(entries),
         "external_entry_count": pc.runtime_external_entry_count == len(externals),
         "allowlist_sha256": pc.allowlist_sha256 == bindings["allowlist_sha256"],
-        "guard_sha256": pc.network_guard_sha256 == bindings["network_guard_so_sha256"],
-        "appdir_tree_sha256": pc.appdir_tree_sha256 == bindings["runtime_appdir_tree_sha256"],
+        "guard_sha256": pc.guard_sha256 == bindings["network_guard_so_sha256"],
+        "appdir_tree_sha256": pc.runtime_appdir_tree_sha256 == bindings["runtime_appdir_tree_sha256"],
     }
     failed = [k for k, v in checks.items() if not v]
     if failed:
@@ -430,8 +480,8 @@ def main() -> int:
         "host": {"platform": platform.platform(), "machine": platform.machine(),
                  "python": sys.version.split()[0], "workspace_root": str(ROOT)},
         "appimage": setup_receipt.get("appimage"),
-        "appdir": {"entries": len(entries), "canonical_rows_sha256": snapshot["appdir_tree"]["canonical_rows_sha256"],
-                   "content_identity_sha256": content_identity,
+        "appdir": {"entries": len(entries), "canonical_rows_sha256": tree["canonical_rows_sha256"],
+                   "content_identity_sha256": tree["content_identity_sha256"],
                    "verified_against": "build/amended-gate-v3/runtime-bundle/APPDIR_REFERENCE_ROSTER.json"},
         "externals": {"count": len(externals), "paths": sorted(externals_paths)},
         "bwrap": {"path": bwrap_path, "sha256": bwrap_sha},

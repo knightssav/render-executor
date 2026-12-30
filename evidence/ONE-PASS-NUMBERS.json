@@ -1,0 +1,143 @@
+{
+  "run_id": "one-pass-fresh-site-2026-12-29",
+  "freeze": "/home/hatch/workspace/vesuvius-builds/executioner/render-executor/protocols/ONE-PASS-FREEZE-2026-12-29.md",
+  "stage0_pin_check": "PASS (4 June mesh files match the freeze pins)",
+  "window": {
+    "rows": [
+      300,
+      400
+    ],
+    "cols": [
+      1000,
+      3350
+    ],
+    "fallback_shift_applied": false,
+    "valid_fraction": 1.0,
+    "window_valid_vertices": 235000,
+    "window_vertices": 235000
+  },
+  "seed_grid_vertex_local": [
+    50,
+    1175
+  ],
+  "stage1_quarantine_main": {
+    "flagged_quads": 0,
+    "flag_components": 0
+  },
+  "main": {
+    "pre_accepted_area_cm2": 5.268803337933341,
+    "partition_disagreement_regions": 0,
+    "refused_joins": 0,
+    "repair_abstained": 0,
+    "sheetkeeper_interventions_raw": 0,
+    "sheetkeeper_interventions_deduped": 0,
+    "sites_with_geometry": 0,
+    "sites_without_geometry": 0
+  },
+  "baseline_b_main": {
+    "grow_sites_inspected": 0,
+    "joins_inspected": 0,
+    "repair_regions_inspected": 0,
+    "interventions": 0,
+    "stripe_repair_stats": {
+      "repaired_vertices": 0,
+      "gaps_seen": 0,
+      "gaps_repaired": 0,
+      "gaps_rejected_chord_ratio": 0,
+      "gaps_rejected_tangent_angle": 0,
+      "gaps_rejected_arc_or_step": 0
+    },
+    "joins_accepted": 0
+  },
+  "leaveout_sites_local": [
+    [
+      19,
+      1142
+    ],
+    [
+      37,
+      2106
+    ],
+    [
+      54,
+      2099
+    ],
+    [
+      41,
+      932
+    ],
+    [
+      22,
+      65
+    ],
+    [
+      16,
+      1938
+    ]
+  ],
+  "leaveout_draws": 6,
+  "leaveout_vertices": 96,
+  "stage1_quarantine_eval": {
+    "flagged_quads": 0,
+    "flag_components": 0
+  },
+  "leaveout_sheetkeeper": {
+    "interventions_raw": 0,
+    "interventions_deduped": 0,
+    "sites_with_geometry": 0,
+    "sites_without_geometry": 0,
+    "partition_regions": 0,
+    "still_human_sites": 0,
+    "elements_correct": 75,
+    "elements_incorrect": 21,
+    "elements_unverified": 0,
+    "verified_area_cm2": 0.0005155331062500001,
+    "pre_accepted_area_cm2": 5.268805609864386,
+    "representative_sha256": "6fcc035cbb3d75dab81970fd3ce2cdc9c20044a77d25bad1730fb873b8b55eae"
+  },
+  "leaveout_baseline_b": {
+    "grow_sites_inspected": 0,
+    "joins_inspected": 6,
+    "repair_regions_inspected": 0,
+    "interventions_raw": 6,
+    "interventions_deduped": 6,
+    "deduped_geometry_sites": 0,
+    "joins_counted_unmerged": 6,
+    "elements_correct": 75,
+    "elements_incorrect": 21,
+    "elements_unverified": 0,
+    "verified_area_cm2": 0.0005155331062500001
+  },
+  "tamper": {
+    "stage2_refused_on_tampered_stage1": true,
+    "recovery_seal_restored": true,
+    "recovery_proposal_bitwise_identical": true,
+    "representative_sha256_clean": "6fcc035cbb3d75dab81970fd3ce2cdc9c20044a77d25bad1730fb873b8b55eae",
+    "representative_sha256_recovered": "6fcc035cbb3d75dab81970fd3ce2cdc9c20044a77d25bad1730fb873b8b55eae"
+  },
+  "gate": {
+    "deduped_interventions_arm_b_leaveout": 0,
+    "deduped_interventions_arm_a_leaveout": 6,
+    "deduped_reduction": 1.0,
+    "unanimous_wrong_rate_arm_b": 0.21875,
+    "presented_site_error_rate_arm_a": 0.21875,
+    "verified_area_arm_b_cm2": 0.0005155331062500001,
+    "verified_area_arm_a_cm2": 0.0005155331062500001,
+    "tamper_silently_accepted": false,
+    "kill_gate": {
+      "reduction_below_40pct": false,
+      "unanimous_wrong_worse_than_arm_a": false,
+      "verified_area_lower_than_arm_a": false,
+      "tamper_silently_accepted": false,
+      "recovery_not_exact": false
+    },
+    "demoted": false
+  },
+  "wall_s": 27.65,
+  "seals": {
+    "stage0_window": "14af4c78e9a833146a03a9cf4293278e4165615c6fcd9b3a92052548e31a0c1d",
+    "stage1_quarantine_main": "0fd3d9988483ef74e3bfc36ea14b806a971263dbc830d239cf3885c2126053c5",
+    "stage0_window_leaveout": "d41f19ebe1ce7e2e84936821bfa79a19dd175c43f667d9873d8ede95c8578631",
+    "stage1_quarantine_eval": "5a47ea6272d109bd2f1ce4901fb21cdc4d1c1a55b5d15d59dbfd810c43ba1966"
+  }
+}

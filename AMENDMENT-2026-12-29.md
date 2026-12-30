@@ -98,3 +98,51 @@ published, and the template was regenerated programmatically from the
 PR-head contract. The audit is now part of the build record
 (`evidence/`), and the template header forbids hand-editing hashes.
 No corrupted value reached the PR, the tool repo, or any run.
+
+## Disclosure — the fresh-clone proof caught three more defects (fixed in v2)
+
+The first fresh-clone proof (a real `git clone` of the published v1
+repo, documented setup run end-to-end) failed at the setup stage. The
+clone proof did its job; three defects in the new tool code — none in
+the carried PR-head code — were found and fixed before resubmission:
+
+1. `setup.py` and `finalize_bindings.py` called a runtime-validator
+   helper under a guessed name (`snapshot_appdir`) and a guessed hash
+   helper (`canonical_json_bytes`). The validator's real API is
+   `snapshot_tree(appdir)` + `canonical_sha(...)`. Both callers were
+   rewritten against the real API, including the exact `appdir_tree`
+   summary the validator recomputes.
+2. The issued runtime manifest used an invented schema string and
+   status and a wrong target-data-boundary dict. The validator requires
+   schema `savage-pherc1203-renderer-runtime-dependency-manifest/v1`,
+   status `FROZEN_TARGET_BLIND_RUNTIME_CLOSURE`, and the exact
+   five-key zero boundary. The issuer now emits exactly those.
+3. The loader-closure derivation recorded the loader's un-normalized
+   `usr/bin/../lib/...` spellings (and symlink paths) as bundled rows;
+   the validator checks bundled rows against the tree's regular-file
+   rows. The derivation now normalizes each path and resolves symlinks
+   to the regular file actually mapped. Two smaller defects in the
+   same pass: the bound-validator substitution check tripped on the
+   template's own banner text (now checks the exact binding tokens),
+   the module loader did not register loaded modules in `sys.modules`
+   (dataclasses require it), two cross-check attribute names were
+   corrected to the validator's real Contract fields (`guard_sha256`,
+   `runtime_appdir_tree_sha256`), and the content-manifest builder now
+   excludes `.git/` (a clone's version-control metadata is not shipped
+   content; without the exclusion the manifest failed verification in
+   any real clone).
+
+After the fixes, in the source tree: setup completes
+(`BINDINGS_ISSUED`, runtime validator `PASS_RUNTIME_IDENTITY_ONLY`,
+922 AppDir entries, 22 external entries), the production preflight
+runs every gate and refuses before launch on this machine's real
+resource floor (2.0 GB available vs the contract's 4 GiB minimum —
+`RESOURCE_GATE_FAILED_PRECREATE`, no launch), and the fixture render
+proof passes with the validator accepting the pair's own receipts.
+
+Changed files, before (v1, commit c0aede68) → after (v2):
+- `setup.py`: c4c3584a81ccf8406c4c17c8fdc53d72fde02a95578512269bc88f04cdc5d679 → 0aa21fed543a882df5c901336b1d5755bfc3ea84e1001e4ef85a4edfe3cb4d39
+- `build/amended-gate-v3/finalize_bindings.py`: a25b79638b97827c90c7d455465440369acc80b20e8d7f7ec0d0ea32f98e4bd7 → 3c24c5b8e7c97c531501c35cecf4ee96581ff69ca66480b70b384d3cb1373726
+- `build/amended-gate-v3/runtime-bundle/build_content_addressed_manifest.py`: f67ae27c2df8c34f8b16890ed4311ae6a4c6b45ae62c1e8ca72c3efba869d12f → f7ac19aef8807dec69abe988b128650e212c0164dc56d9b3e68ace4bd827fdb2
+
+Full record: `evidence/FRESH-CHECKOUT-TRANSCRIPT.md`.

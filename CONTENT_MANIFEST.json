@@ -6,9 +6,9 @@
       "sha256": "d2910d48fbc1b146f57e5820b2d97c006dabe8d0c4be4437abc48a1c3b24032b"
     },
     {
-      "bytes": 5799,
+      "bytes": 8913,
       "path": "AMENDMENT-2026-12-29.md",
-      "sha256": "40c9a5bca08badcd88c3d222b7f494ffdfd0d0300a23e2844df7c04b94794e5a"
+      "sha256": "04cbd6db7321a638f30590715b7ab948585a3c497289a3bdb5970c00e562412b"
     },
     {
       "bytes": 5928,
@@ -56,9 +56,9 @@
       "sha256": "a0f68790ccb6f204bc05700210fff35fef7f045a064495406379e9f3de5f851f"
     },
     {
-      "bytes": 21830,
+      "bytes": 24589,
       "path": "build/amended-gate-v3/finalize_bindings.py",
-      "sha256": "a25b79638b97827c90c7d455465440369acc80b20e8d7f7ec0d0ea32f98e4bd7"
+      "sha256": "3c24c5b8e7c97c531501c35cecf4ee96581ff69ca66480b70b384d3cb1373726"
     },
     {
       "bytes": 183779,
@@ -66,9 +66,9 @@
       "sha256": "a1cae06fbafb40e42114c4baa453359f1456009704ed26023cbc79020606634e"
     },
     {
-      "bytes": 5569,
+      "bytes": 5651,
       "path": "build/amended-gate-v3/runtime-bundle/build_content_addressed_manifest.py",
-      "sha256": "f67ae27c2df8c34f8b16890ed4311ae6a4c6b45ae62c1e8ca72c3efba869d12f"
+      "sha256": "f7ac19aef8807dec69abe988b128650e212c0164dc56d9b3e68ace4bd827fdb2"
     },
     {
       "bytes": 12318,
@@ -126,6 +126,16 @@
       "sha256": "349bbd5c7a62049cdf5bb41bff173ff1b4590a165432cde80234603579c8a066"
     },
     {
+      "bytes": 6070,
+      "path": "evidence/FRESH-CHECKOUT-TRANSCRIPT.md",
+      "sha256": "0e06af3e153bbbde0d7791701320de5f4f09e61c0ec467450cc7e7da285848af"
+    },
+    {
+      "bytes": 3971,
+      "path": "evidence/ONE-PASS-NUMBERS.json",
+      "sha256": "e277c4b907dd0a1a4bab49a419a5bc1df8f292bf65eb3bb922b476611267aca2"
+    },
+    {
       "bytes": 7318,
       "path": "evidence/SEALED-INK-SUITE-RECEIPT.json",
       "sha256": "652ce855d55fb5ceca0ad5f29d214330731b9ec9afec9831c75ca17722bd22e1"
@@ -161,9 +171,9 @@
       "sha256": "a08544892ac6e749168938350835273f3b86ba18564fd465a7c9cadee101abd9"
     },
     {
-      "bytes": 9595,
+      "bytes": 9522,
       "path": "setup.py",
-      "sha256": "c4c3584a81ccf8406c4c17c8fdc53d72fde02a95578512269bc88f04cdc5d679"
+      "sha256": "0aa21fed543a882df5c901336b1d5755bfc3ea84e1001e4ef85a4edfe3cb4d39"
     },
     {
       "bytes": 3687,
@@ -199,12 +209,13 @@
     "tests/PIXEL-INSTRUMENT-FIXTURE-RECEIPT.json"
   ],
   "excluded_prefixes": [
+    ".git/",
     "build/assets/vc3d-appdir/",
     "build/downloads/",
     "fixtures/fixture_work/",
     "runs/"
   ],
-  "root_identity_sha256": "5393ff7662019cd524e2e7151d353f1a3af724c314e0b1028c7247f002aa22b4",
+  "root_identity_sha256": "2f35dd13358a5df9ea70866aff6a20995ee13e0651229c510567d063e050d770",
   "schema": "savage-render-executor-content-manifest/v1",
-  "scope": "Every shipped file in the tool tree. Excluded by declared scope: setup-generated local bindings (bound by BINDINGS-RECEIPT.json and the executor contract), the staged AppDir (pinned by APPDIR_REFERENCE_ROSTER.json and the runtime manifest), downloads, run state, and Python caches."
+  "scope": "Every shipped file in the tool tree. Excluded by declared scope: version-control metadata (.git/), setup-generated local bindings (bound by BINDINGS-RECEIPT.json and the executor contract), the staged AppDir (pinned by APPDIR_REFERENCE_ROSTER.json and the runtime manifest), downloads, run state, and Python caches."
 }
